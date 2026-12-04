@@ -83,6 +83,11 @@ html.seen body{animation:pageIn .55s ease both}
 .nav-links a.cta{color:var(--gold-soft);border:1px solid var(--line-gold);padding:9px 18px;transition:background .3s,color .3s,border-color .3s}
 .nav-links a.cta::after{display:none}
 .nav-links a.cta:hover{background:var(--gold);border-color:var(--gold);color:var(--navy-ink)}
+.nav-links a.nav-portal{display:inline-flex;align-items:center;gap:7px;color:rgba(255,255,255,.5);font-size:11px;padding-left:clamp(14px,1.6vw,22px);border-left:1px solid rgba(255,255,255,.14)}
+.nav-links a.nav-portal svg{width:12px;height:12px;fill:currentColor}
+.nav-links a.nav-portal:hover{color:var(--gold-soft)}
+.nav-links a.nav-portal::after{left:clamp(14px,1.6vw,22px)}
+.menu a.menu-portal{font-family:inherit;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);margin-top:18px}
 .burger{display:none;width:44px;height:44px;background:none;border:0;cursor:pointer;position:relative;z-index:2}
 .burger span{position:absolute;left:10px;right:10px;height:1px;background:#fff;transition:transform .35s var(--ease),opacity .2s,top .35s var(--ease)}
 .burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:28px}
