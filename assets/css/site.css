@@ -353,3 +353,34 @@ html.seen body{animation:pageIn .55s ease both}
 /* Integrante sin foto: iniciales */
 .frame--initials{display:flex;align-items:center;justify-content:center;background:var(--navy-deep);border:1px solid var(--line)}
 .frame--initials span{font-family:var(--serif);font-weight:300;font-size:clamp(2.6rem,5vw,4rem);letter-spacing:.06em;color:var(--gold-soft)}
+
+/* ── Opiniones de Google ── */
+.rating{display:flex;align-items:center;gap:20px}
+.rating b{font-family:var(--serif);font-weight:300;font-size:clamp(3.4rem,6vw,5rem);line-height:.9;color:#fff;font-variant-numeric:lining-nums}
+.rating p{color:var(--text-dim);font-size:15px;line-height:1.5;max-width:19ch}
+.rating small{display:block;font-size:13px;color:var(--text-dim)}
+.reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,28px)}
+.review{display:flex;flex-direction:column;gap:12px;padding:22px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;border-radius:12px;font-family:Roboto,Arial,sans-serif;font-weight:400;font-size:15px;line-height:1.5;text-decoration:none}
+.review:hover .review-src{text-decoration:underline}
+.review-who{display:flex;align-items:center;gap:12px}
+.review-who i{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:19px}
+.review-who b{font-weight:500}
+.stars{color:#fbbc04;font-size:18px;letter-spacing:.06em;line-height:1}
+.review-text{flex:1}
+.review-src{color:#1a73e8;font-size:14px;font-weight:500}
+.after{margin-top:clamp(40px,5vw,60px)}
+
+/* ── Publicaciones de Instagram ── */
+.ig{display:grid;grid-template-columns:repeat(3,minmax(326px,1fr));gap:clamp(18px,2vw,28px);align-items:start}
+.ig .instagram-media{margin:0!important;width:100%!important;max-width:none!important}
+.ig-card{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:4/5;padding:32px;background:var(--navy-ink);border:1px solid var(--line);text-decoration:none;transition:border-color .3s}
+.ig-card:hover{border-color:var(--gold)}
+.ig-card b{font-family:var(--serif);font-weight:300;font-size:2rem;line-height:1.15;color:#fff}
+.ig-card span{font-size:14px;color:var(--gold-soft)}
+
+@media (max-width:1100px){
+  .reviews,.ig{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);padding-bottom:18px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+  .review{flex:0 0 min(80vw,340px);scroll-snap-align:start}
+  .ig-item{flex:0 0 328px;scroll-snap-align:start}
+  .js .review[data-reveal]{transform:none;opacity:1}
+}
