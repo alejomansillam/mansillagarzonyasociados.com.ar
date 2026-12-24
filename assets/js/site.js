@@ -153,4 +153,22 @@
       }
     });
   }
+
+  /* Instagram: el código de inserción se carga recién cuando la sección está cerca.
+     Si no carga, quedan las tarjetas con el título y el enlace. */
+  var ig = doc.querySelector('[data-instagram]');
+  if (ig) {
+    var loadIg = function () {
+      var s = doc.createElement('script');
+      s.async = true; s.src = 'https://www.instagram.com/embed.js';
+      doc.body.appendChild(s);
+    };
+    if (!('IntersectionObserver' in window)) loadIg();
+    else {
+      var igo = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) { igo.disconnect(); loadIg(); }
+      }, { rootMargin: '600px 0px' });
+      igo.observe(ig);
+    }
+  }
 })();
